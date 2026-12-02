@@ -228,10 +228,10 @@ a { color: #2b2118; }
 
 .opened #phrase1 { animation: appear 4s forwards; animation-delay: 3s; }
 .opened #item1 { animation: appear 3s forwards; animation-delay: 5s; }
-.opened #phrase2 { animation: appear 1s forwards; animation-delay: 5s; }
-.opened #item2 { animation: appear 2s forwards; animation-delay: 7s; }
-.opened #phrase3 { animation: appear 1s forwards; animation-delay: 7s; }
-.opened #item3 { animation: appear 2s forwards; animation-delay: 9s; }
+.opened #phrase2 { animation: appear 1s forwards; animation-delay: 6s; }
+.opened #item2 { animation: appear 2s forwards; animation-delay: 8s; }
+.opened #phrase3 { animation: appear 1s forwards; animation-delay: 9s; }
+.opened #item3 { animation: appear 2s forwards; animation-delay: 11s; }
 
 /* PAGE 2 */
 #bed { left: 3%; top: 17%; width: 760px; }
@@ -239,7 +239,8 @@ a { color: #2b2118; }
 
 /* PAGE 3 */
 #panel3 { left: 8%; top: 12%; width: 600px; transform: rotate(-1.5deg); }
-#drawing3 { left: 53%; top: 20%; width: 538px; }
+#drawing3 { left: 53%; top: 10%; width: 538px; }
+#drawing4 { left: 53%; top: 50%; width: 538px; }
 
 /* PAGE 4 */
 #panel4 { left: 19%; top: 8%; width: 900px; transform: rotate(-1deg); }
