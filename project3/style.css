@@ -1,0 +1,255 @@
+/* font */
+@font-face{
+  font-family:"Bristol";
+  src:url("assets/Bristol.otf");
+}
+
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  font-family:"Bristol", cursive;
+  font-size:30px;
+  color:#2b2118;
+  background-size:cover;
+  animation:fadein 1.2s;
+}
+
+/* grain overlay */
+body::after{
+  content:"";
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background-image:url("assets/grain.png");
+  opacity:0.5;
+  pointer-events:none;
+}
+
+.page1{background-image:url("assets/97.jpg");}
+.page2{background-image:url("assets/99.jpg");}
+.page3{background-image:url("assets/94.jpg"); background-color:#9a8a78; background-blend-mode:multiply;}
+.page4{background-image:url("assets/95.jpg"); background-color:#9a8a78; background-blend-mode:multiply;}
+.page5{background-image:url("assets/97.jpg");}
+.page6{background-image:url("assets/94.jpg"); background-color:#8a7a68; background-blend-mode:multiply;}
+.page7{background-image:url("assets/99.jpg");}
+.page8{background-image:url("assets/95.jpg");}
+.page9{background-image:url("assets/99.jpg");}
+
+/* text */
+h1, h2{font-weight:normal; margin:0 0 10px 0;}
+h2{font-size:70px; line-height:70px;}
+p{margin:10px 0;}
+.small{font-size:20px;}
+a{color:#2b2118;}
+
+.panel{
+  position:absolute;
+  box-sizing:border-box;
+  padding:90px 80px;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(4px 6px 6px rgba(0,0,0,0.5));
+}
+.wide1{background-image:url("assets/81.png");}
+.wide2{background-image:url("assets/01.png");}
+.tall1{background-image:url("assets/40.png");}
+.tall2{background-image:url("assets/54.png");}
+
+/* your drawings (png in the assets folder) */
+.drawing{position:absolute;}
+
+/* nav buttons */
+.next, .back{
+  position:absolute;
+  bottom:30px;
+  padding:25px 55px;
+  font-size:34px;
+  text-decoration:none;
+  background-image:url("assets/81.png");
+  background-size:100% 100%;
+  filter:drop-shadow(2px 4px 4px rgba(0,0,0,0.5));
+  transition:transform 0.3s;
+}
+.next{right:40px;}
+.back{left:40px;}
+.next:hover, .back:hover{transform:scale(1.1);}
+
+/* TITLE PAGE */
+#cover{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:10;
+  cursor:pointer;
+}
+.flap{
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  background-image:url("assets/99.jpg");
+  background-size:200% 100%;
+  transition:transform 1.6s;
+}
+.left{left:0; background-position:left; box-shadow:inset -25px 0 40px rgba(0,0,0,0.4);}
+.right{right:0; background-position:right; box-shadow:inset 25px 0 40px rgba(0,0,0,0.4);}
+.flap h1{
+  margin-top:38vh;
+  text-align:center;
+  font-size:6vw;
+  line-height:6vw;
+  padding:0 30px;
+}
+#tap{
+  position:absolute;
+  left:39%;
+  bottom:60px;
+  padding:45px 80px;
+  font-size:32px;
+  background-image:url("assets/40.png");
+  background-size:100% 100%;
+  transform:rotate(-3deg);
+  transition:opacity 0.4s;
+}
+
+#cover.open{pointer-events:none;}
+#cover.open .left{transform:translateX(-100%);}
+#cover.open .right{transform:translateX(100%);}
+#cover.open #tap{opacity:0;}
+
+/* page positions */
+#panel1{left:6%; top:18%; width:520px; transform:rotate(-2deg);}
+#pic{left:47%; top:25%; width:662px;}
+.shake{animation:shake 1s infinite;}
+
+#bed{left:-6%; top:17%; width:760px;}
+.shake{animation:shake 1s infinite;}
+#panel2{left:52%; top:18%; width:580px; transform:rotate(1.5deg);}
+
+
+#panel3{left:8%; top:12%; width:600px; transform:rotate(-1.5deg);}
+#drawing3{left:53%; top:20%; width:538px;}
+.shake{animation:shake 1s infinite;}
+
+#panel4{left:10%; top:8%; width:900px; transform:rotate(-1deg);}
+
+#title5{position:absolute; left:8%; top:5%;}
+#cards{position:absolute; left:8%; top:24%; display:flex; gap:60px; perspective:900px;}
+#note5{position:absolute; left:24%; bottom:74px;}
+
+#panel6{left:24%; top:14%; width:640px; transform:rotate(-1deg);}
+#drawing6{left:62%; top:10%; width:460px;}
+
+#panel7{left:26%; top:16%; width:680px; transform:rotate(-1.5deg);}
+
+#title8{position:absolute; left:8%; top:5%;}
+#links{position:absolute; left:8%; top:24%; display:flex; gap:40px;}
+#links .panel{position:relative; width:310px; padding:80px 50px; text-decoration:none; text-align:center; font-size:26px;}
+#stamp{
+  position:absolute;
+  right:10%;
+  bottom:140px;
+  font-size:80px;
+  padding:0 30px;
+  border:8px solid #2b2118;
+  transform:rotate(-8deg);
+  opacity:0.8;
+  animation:stampin 1s;
+}
+
+#sources{position:absolute; left:10%; top:8%; width:80%;}
+
+/*  flip cards (page5) */
+.card{
+  width:250px;
+  height:330px;
+  position:relative;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform 0.8s;
+}
+.card.flip{transform:rotateY(180deg);}
+.front, .back-side{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  box-sizing:border-box;
+  padding:80px 50px;
+  text-align:center;
+  background-size:100% 100%;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  filter:drop-shadow(2px 5px 5px rgba(0,0,0,0.5));
+}
+.back-side{transform:rotateY(180deg); font-size:24px; padding:70px 45px;}
+
+/* boxes (page4) */
+.box{
+  display:inline-block;
+  width:80px; height:80px;
+  margin:8px;
+  border:4px solid #2b2118;
+  background-image:url("assets/95.jpg");
+}
+.gone{animation:gone 2s forwards;}
+
+/* animations */
+@keyframes fadein{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes shake{
+  0%{transform:translateX(0) rotate(0deg);}
+  25%{transform:translateX(-10px) rotate(deg);}
+  75%{transform:translateX(10px) rotate(0.05deg);}
+  100%{transform:translateX(0) rotate(0.02deg);}
+}
+@keyframes gone{
+  to{opacity:0.2; transform:rotate(12deg) scale(0.9);}
+}
+@keyframes stampin{
+  from{transform:rotate(-8deg) scale(3); opacity:0;}
+  to{transform:rotate(-8deg) scale(1); opacity:0.8;}
+}
+
+.tape{
+  position:absolute;
+  left:50%;
+  width:30vw;
+  margin-left:-15vw;
+  transition:opacity 0.4s;
+  filter:drop-shadow(2px 3px 3px rgba(0,0,0,0.4));
+}
+#tape1{top:23vh; transform:rotate(-92deg);}
+#tape2{top:57vh; transform:rotate(-270deg);}
+#cover.open .tape{opacity:0;}
+
+.phrase, .item{
+  position:absolute;
+  opacity:0;
+}
+.phrase{font-size:35px;}
+
+/* where each one sits */
+#phrase1{left:8%; top:72%; transform:rotate(-3deg);}
+#item1{left:41%; top:68%; width:458px;}
+
+#phrase2{left:48%; top:10%; transform:rotate(2deg);}
+#item2{left:49%; top:1%; width:389px;}
+
+#phrase3{left:88%; top:74%; transform:rotate(-2deg);}
+#item3{left:74%; top:52%; width:320px;}
+
+/* when they show up (starts after the cover opens) */
+.opened #phrase1{animation:appear 4s forwards; animation-delay:3s;}
+.opened #item1{animation:appear 3s forwards; animation-delay:5s;}
+.opened #phrase2{animation:appear 1s forwards; animation-delay:5s;}
+.opened #item2{animation:appear 2s forwards; animation-delay:7s;}
+.opened #phrase3{animation:appear 1s forwards; animation-delay:7s;}
+.opened #item3{animation:appear 2s forwards; animation-delay:9s;}
+
+@keyframes appear{
+  to{opacity:1;}
+}
+
