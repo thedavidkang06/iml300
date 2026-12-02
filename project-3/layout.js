@@ -1,4 +1,4 @@
-// Keep the whole 1440 x 900 composition together on every browser size.
+// Used AI to help fit the whole 1440 x 900 composition together on every browser size
 function fitStage() {
   const stage = document.getElementById("stage");
 
