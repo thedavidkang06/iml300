@@ -1,4 +1,9 @@
-body { margin: 0; font-family: Arial, sans-serif; background: #222; }
+@font-face {
+  font-family: "MyFont";
+  src: url("assets/MonoScribble.ttf");
+}
+
+body { margin: 0; font-family: "MyFont", Arial, sans-serif; background: #222; }
 a { color: inherit; }
  
 .stage {
@@ -9,10 +14,20 @@ a { color: inherit; }
   background-repeat: no-repeat;
   overflow: hidden;
 }
+
+.stage h1 {
+  text-align: center;
+  margin: 0;
+  padding: 20px 0 15px;
+  font-size: 2.5rem;
+  color: #000;
+}
+
 .home  { background-image: url("assets/blank.jpg"); }
 .about { background-image: url("assets/iml%20about.png"); }
 .projects { background-image: url("assets/projects.png"); }
- 
+
+
 .hotspot { position: absolute; display: block; }
 .hotspot img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
 .hotspot:hover img { transform: scale(1.06) rotate(-1deg); }
@@ -65,7 +80,52 @@ a { color: inherit; }
  
 .pic1 { left: 7%;   top: 13.8%; width: 47.3%; height: 50.7%; }
 .pic2 { left: 28.2%; top: 19.9%; width: 48.1%; height: 49.1%; }
+.pic3 { left: 47.4%; top: 13.2%; width: 58.6%; height: 60.6%; }
 .post1   { left: 13.3%; top: 51.4%; width: 40.5%; height: 37.5%; }
 .post2   { left: 38.5%; top: 52.6%; width: 40.2%; height: 38.8%; }
+.post3   { left: 57%; top: 51.8%; width: 47.3%; height: 48.8%; }
 .bluepost   { left: 43%; top: 9.2%;  width: 29.2%; height: 29.7%; }
+
+.grid {
+  max-width: 800px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ccc;
+}
+.thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  aspect-ratio: auto;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  border: 0;
+}
  
+.vibe {
+  aspect-ratio: auto;
+  min-height: 100vh;
+  overflow: visible;
+  background-size: cover;
+  background-attachment: fixed;
+  padding-bottom: 40px;
+}
+
+.vibe .grid {
+  max-width: 819px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.vibe .card p {
+  font-size: 0.9rem;
+}

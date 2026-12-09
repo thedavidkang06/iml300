@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anyone home?</title>
+<style>
+:root{--p:#b79cff;--pg:rgba(183,156,255,.55);--ink:#4a3f6b;--soft:#8f86ad}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 30%,#fff 0%,#f6f2ff 55%,#e9e1ff 100%);color:var(--ink);font:300 15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+#intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;transition:opacity 1.2s}
+#intro h1{font-weight:100;font-size:min(9vw,64px);letter-spacing:.12em;text-shadow:0 0 30px var(--pg)}
+button{font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:#fff;border:1px solid var(--p);border-radius:99px;padding:12px 28px;cursor:pointer;box-shadow:0 0 22px var(--pg);transition:.3s}
+button:hover{box-shadow:0 0 38px var(--p)}
+#intro p{max-width:420px;text-align:center;color:var(--soft);font-size:13px}
+.desk{position:fixed;left:0;right:0;bottom:0;height:28vh;background:linear-gradient(#fff,#ece6ff);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);box-shadow:0 -1px 0 var(--p)}
+.deskglow{position:fixed;left:7%;right:7%;bottom:28vh;height:2px;background:var(--p);box-shadow:0 0 26px 6px var(--pg);opacity:.7}
+.rig{position:fixed;left:50%;bottom:calc(28vh - 6px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.mon{position:relative;width:min(34vw,380px);min-width:250px;aspect-ratio:4/3;background:#fff;border-radius:18px;padding:10px;box-shadow:0 0 0 1px #e4dbff,0 0 60px 8px var(--pg),0 20px 40px rgba(120,90,200,.15)}
+.scr{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#d9ccff}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(.75) contrast(1.05) brightness(1.08) sepia(.25) hue-rotate(215deg) saturate(1.6)}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(183,156,255,.18),rgba(255,255,255,.08));mix-blend-mode:screen;pointer-events:none}
+.oval{position:absolute;left:28%;top:16%;width:44%;height:66%;border:1px solid rgba(255,255,255,.85);border-radius:50%;box-shadow:0 0 18px var(--pg)}
+.scan{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 16px 4px var(--p);animation:sc 3.6s linear infinite;opacity:.8}
+@keyframes sc{from{top:0}to{top:100%}}
+.neck{width:26px;height:38px;background:linear-gradient(90deg,#f0eaff,#fff,#f0eaff)}
+.base{width:150px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 24px var(--pg)}
+.col{position:fixed;bottom:calc(28vh + 20px);width:27vw;display:flex;flex-direction:column;gap:2.4vh}
+.col.l{left:3vw;text-align:right}.col.r{right:3vw}
+.tag{opacity:0;transform:translateY(6px);transition:1s;padding:2px 16px}
+.tag.on{opacity:1;transform:none}
+.l .tag{border-right:1px solid var(--p);box-shadow:8px 0 18px -10px var(--p)}
+.r .tag{border-left:1px solid var(--p);box-shadow:-8px 0 18px -10px var(--p)}
+.tag b{display:block;font-weight:300;font-size:13.5px;color:var(--ink);min-height:1.4em}
+.big{font-size:26px!important;font-weight:100!important;text-shadow:0 0 18px var(--pg)}
+#recs{position:fixed;bottom:9vh;left:50%;transform:translateX(-50%);width:min(940px,94vw);display:flex;gap:12px;opacity:0;transition:1.4s;pointer-events:none;z-index:3}
+#recs.on{opacity:1;pointer-events:auto}
+#recs a{flex:1;background:rgba(255,255,255,.85);border:1px solid #ddd0ff;border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none;box-shadow:0 0 22px rgba(183,156,255,.3);transition:.3s}
+#recs a:hover{box-shadow:0 0 34px var(--p);transform:translateY(-3px)}
+#recs a b{display:block;font-weight:300;font-size:13px;margin:3px 0}
+#acc{position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;transition:1.4s;z-index:3}
+#acc.on{opacity:1;pointer-events:auto}
+#end{position:fixed;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none;transition:opacity 2.2s;text-align:center;padding:30px}
+#end.on{opacity:1;pointer-events:auto}
+#et{font-weight:100;font-size:min(5.4vw,34px);max-width:760px;min-height:3em;text-shadow:0 0 26px var(--pg)}
+#top{position:fixed;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:4}
+#vt{cursor:pointer}
+@media(max-width:800px){.col{width:44vw}.col.l{left:1vw}.col.r{right:1vw}.tag b{font-size:11px}.mon{width:60vw}#recs{flex-wrap:wrap;bottom:6vh}#recs a{flex:1 1 45%}}
+</style></head><body>
+<div id="intro"><h1>anyone home?</h1><p>this page will ask for your camera. everything stays in this browser tab. nothing is recorded, sent, or saved.</p><button id="go">come in</button></div>
+<div id="top"><span class="mono">sys / attentive.ai — v0.1</span><span class="mono" id="vt">voice: on</span></div>
+<div class="col l" id="cl"></div><div class="col r" id="cr"></div>
+<div class="deskglow"></div><div class="desk"></div>
+<div class="rig"><div class="mon"><div class="scr"><video id="v" autoplay playsinline muted></video><div class="oval"></div><div class="scan"></div></div></div><div class="neck"></div><div class="base"></div></div>
+<div id="recs"></div><button id="acc">accept all recommendations →</button>
+<div id="end"><div class="mono" id="ek"></div><div id="et"></div><button id="again" style="display:none">again</button></div>
+<script>
+const $=s=>document.querySelector(s),sleep=t=>new Promise(r=>setTimeout(r,t));
+const T=[['01 / hair','h'],['02 / skin','s'],['03 / attractiveness','a'],['04 / mannerisms','m'],['05 / gaze','g'],['06 / environment','e'],['07 / presence','p'],['08 / prediction','f']];
+T.forEach((t,i)=>{const d=document.createElement('div');d.className='tag';d.id='t'+t[1];d.innerHTML=`<span class="mono">${t[0]}</span><b></b>`;$(i%2?'#cr':'#cl').appendChild(d)});
+const cv=document.createElement('canvas');cv.width=64;cv.height=48;const cx=cv.getContext('2d',{willReadFrequently:true});
+let prev=null,mot=0,still=0,st={},voice=true,stream,run=false;
+const avg=(d,a,b,c,e)=>{let r=0,g=0,bl=0,n=0;for(let j=b;j<e;j++)for(let i=a;i<c;i++){const k=(j*64+i)*4;r+=d[k];g+=d[k+1];bl+=d[k+2];n++}return[r/n,g/n,bl/n]};
+function hsl([r,g,b]){const m=Math.max(r,g,b),n=Math.min(r,g,b),l=(m+n)/510,d=m-n;let h=0;if(d){h=m==r?((g-b)/d)%6:m==g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return{h,s:d?d/(255-Math.abs(m+n-255)):0,l}}
+function hair(c){const{h,s,l}=hsl(c);if(l<.14)return'black';if(s<.13)return l>.72?'silver-white':l>.4?'ash grey':'charcoal';if(h<45)return l<.3?'dark brown':l<.5?'chestnut':l<.68?'warm blonde':'pale blonde';if(h<70)return l<.5?'olive brown':'golden blonde';return l<.4?'cool dark':'unclassified'}
+function skin(c){const l=hsl(c).l,dep=Math.max(1,Math.min(10,Math.round((1-l)*11)));return`tone depth ${dep}/10, ${c[0]>c[2]+35?'warm':'cool'} undertone`}
+function sample(){if(!run||v.readyState<2)return;cx.drawImage(v,0,0,64,48);const d=cx.getImageData(0,0,64,48).data;
+ let df=0;if(prev){for(let i=0;i<d.length;i+=16)df+=Math.abs(d[i]-prev[i]);df/=d.length/16}prev=new Uint8ClampedArray(d);mot=mot*.8+df*.2;still=mot<4?still+.15:Math.max(0,still-.3);
+ const hc=avg(d,22,1,42,8),sc=avg(d,28,20,36,28),bg=avg(d,0,0,8,48),br=(sc[0]+sc[1]+sc[2])/3;
+ st={hc,sc,hair:hair(hc),skin:skin(sc),mot,br,bgl:hsl(bg).l}}
+async function type(el,txt,sp=22){el.textContent='';for(const ch of txt){el.textContent+=ch;await sleep(sp)}}
+function say(t){if(!voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.rate=.88;u.pitch=.75;u.volume=.9;speechSynthesis.speak(u)}
+const score=()=>Math.min(96.8,52+still*2.6+Math.sin(Date.now()/900)*.6).toFixed(1);
+const lines={
+h:()=>`${st.hair||'…'}. i noted it before you noticed me looking.`,
+s:()=>`${st.skin||'…'}. i will sort you by this.`,
+a:()=>`${score()} / 100, confidence 97%. rises when you hold still.`,
+m:()=>st.mot>14?'you fidget. restless. i can sell to restless.':st.mot>6?'you shift, you check yourself. you want to be seen well.':'you are holding very still. you are trying to look good for me.',
+g:()=>'you keep glancing at your own image. we both do.',
+e:()=>st.bgl<.35?'dim room. late. nobody else is here.':'well lit. a room you keep tidy for others.',
+p:()=>`${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}. nobody knows you are here but me.`,
+f:()=>'you will read the recommendations. you will call it curiosity.'};
+const q=e=>encodeURIComponent(e);
+function recs(){const h=st.hair||'hair',hd=/blonde|brown|black|grey|silver|charcoal/.test(h);
+ return[['matched to: hair','a barber near you','https://www.google.com/maps/search/'+q('barbershop near me')],
+ ['matched to: hair colour',`toner for ${h}`,'https://www.google.com/search?tbm=shop&q='+q(h+' hair toner')],
+ ['matched to: skin','a shade match for you','https://www.google.com/search?tbm=shop&q='+q('foundation shade match '+(st.skin||''))],
+ ['matched to: your restlessness','coffee, nearby, open now','https://www.google.com/maps/search/'+q('coffee open now')],
+ ['matched to: you, alone at this hour','apps for meeting people','https://www.google.com/search?q='+q('apps to meet new people')]]}
+async function start(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}})}catch(e){$('#intro p').textContent='i cannot see you. that is fine. i will guess anyway.  (camera blocked: open this file in Chrome/Safari and allow access)';return}
+ v.srcObject=stream;await v.play().catch(()=>{});$('#intro').style.opacity=0;setTimeout(()=>$('#intro').style.display='none',1300);run=true;
+ setInterval(sample,160);await sleep(2200);
+ for(const[k,id]of[['h','h'],['s','s'],['a','a'],['m','m'],['g','g'],['e','e'],['p','p'],['f','f']]){const t=$('#t'+id);t.classList.add('on');if(id=='a')t.querySelector('b').classList.add('big');
+  await type(t.querySelector('b'),lines[k](),18);await sleep(900)}
+ setInterval(()=>{for(const k of['h','s','a','m','e','p']){const b=$('#t'+k+' b');if(b)b.textContent=lines[k]()}},1400);
+ await sleep(2500);
+ $('#recs').innerHTML=recs().map(r=>`<a href="${r[2]}" target="_blank" rel="noopener"><span class="mono">${r[0]}</span><b>${r[1]}</b><span class="mono" style="font-size:8px">sponsored — you did not ask</span></a>`).join('');
+ $('#recs').classList.add('on');await sleep(3500);$('#acc').classList.add('on')}
+const script=[
+'thank you. that was easy.',
+'you never asked what i was measuring.',
+'the lamp behind you did most of the work.',
+'the rest i guessed. you held still anyway.',
+'now i will say the next part for you.',
+'i think i want a haircut. i think i am someone who wants that.',
+'i am not sure when i started hearing myself in your voice.',
+'you kept the camera on the whole time.',
+'no one made you. that is the entire trick.',
+'anyone home?'];
+async function finish(){
+ $('#end').classList.add('on');$('#ek').textContent='voice in my head';await sleep(2400);
+ for(let i=0;i<script.length;i++){if(i==5)$('#ek').textContent='voice in my head — your voice';await type($('#et'),script[i],38);say(script[i]);await sleep(2800)}
+ stream.getTracks().forEach(t=>t.stop());run=false;$('#ek').textContent='camera off. nothing was recorded. it did not need to be.';$('#again').style.display='block'}
+$('#go').onclick=start;$('#acc').onclick=finish;$('#again').onclick=()=>location.reload();
+$('#vt').onclick=()=>{voice=!voice;$('#vt').textContent='voice: '+(voice?'on':'off');speechSynthesis&&speechSynthesis.cancel()};
+</script></body></html>

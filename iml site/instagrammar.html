@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>instagrammar</title>
+<style>
+:root{--pk:#ffd3e6;--lv:#e3d8ff;--bl:#d3ebff;--pe:#ffe6d1;--ink:#5b4a6e;--hot:#ff8fbd}
+*{box-sizing:border-box;margin:0}
+body{background:#fff5fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffd3e6' opacity='.55'%3E%3Ccircle cx='30' cy='22' r='7'/%3E%3Ccircle cx='44' cy='30' r='7'/%3E%3Ccircle cx='40' cy='45' r='7'/%3E%3Ccircle cx='24' cy='45' r='7'/%3E%3Ccircle cx='18' cy='30' r='7'/%3E%3C/g%3E%3Ccircle cx='31' cy='34' r='5' fill='%23fff3b0'/%3E%3Cg fill='%23e3d8ff' opacity='.7'%3E%3Ccircle cx='92' cy='84' r='6'/%3E%3Ccircle cx='103' cy='91' r='6'/%3E%3Ccircle cx='99' cy='103' r='6'/%3E%3Ccircle cx='85' cy='103' r='6'/%3E%3Ccircle cx='81' cy='91' r='6'/%3E%3C/g%3E%3Ccircle cx='92' cy='94' r='4' fill='%23fff3b0'/%3E%3C/svg%3E");color:var(--ink);font:400 14px/1.4 "Helvetica Neue",Arial,sans-serif}
+#app{max-width:470px;margin:0 auto;background:rgba(255,255,255,.9);min-height:100vh;box-shadow:0 0 50px rgba(255,143,189,.25)}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid #f5dcea}
+.logo{font:italic 700 25px Georgia,"Snell Roundhand",serif;color:var(--hot)}
+.top button{background:none;border:0;font-size:20px;cursor:pointer;color:var(--ink)}
+.stories{display:flex;gap:14px;padding:12px 14px;overflow-x:auto;border-bottom:1px solid #f5dcea}
+.st{text-align:center;font-size:11px;flex:none;width:62px}
+.st i{display:block;width:58px;height:58px;border-radius:50%;padding:3px;background:conic-gradient(#ff8fbd,#c9b3ff,#8fd0ff,#ffc48f,#ff8fbd);margin-bottom:4px}
+.st i b{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff}
+.post{border-bottom:1px solid #f5dcea;padding-bottom:12px}
+.post header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.av{width:32px;height:32px;border-radius:50%}
+.post header b{font-weight:600;flex:1}
+.img{position:relative;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.img svg{width:100%;height:100%;display:block;transition:transform .5s}
+.img:hover svg{transform:scale(1.03)}
+.img em{position:absolute;left:10px;bottom:10px;font:normal 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:99px}
+.img u{position:absolute;right:10px;bottom:10px;text-decoration:none;font-size:11px;background:var(--hot);color:#fff;padding:4px 10px;border-radius:99px;box-shadow:0 0 14px rgba(255,143,189,.8)}
+.acts{padding:8px 14px 2px;font-size:22px;letter-spacing:10px}
+.post p,.likes,.post small,.vc,.cmt{padding:1px 14px}
+.likes{font-size:13px}.post small{color:#b9a9c9;font-size:10px;letter-spacing:.06em;display:block;margin-top:4px}
+.vc{color:#ad9bc0;font-size:13px}.cmt b{font-weight:600}
+#sent{height:60px;text-align:center;padding:20px;color:#c4b3d3;font-size:12px}
+#m,#ab{position:fixed;inset:0;z-index:20;background:rgba(91,74,110,.35);display:none;align-items:flex-end;justify-content:center}
+#m.on,#ab.on{display:flex}
+.sheet{width:min(470px,100%);max-height:92vh;overflow:auto;background:#fff9fc;border-radius:22px 22px 0 0;padding:16px;animation:up .4s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet h2{font:italic 700 24px Georgia,serif;color:var(--hot)}
+.sheet .sub{font-size:12px;color:#a493b6;margin-bottom:12px}
+.cc{position:relative;border-radius:16px;padding:22px 20px 14px;margin-bottom:12px;text-align:center;overflow:hidden}
+.cc::before,.cc::after{content:"✿";position:absolute;font-size:34px;color:rgba(255,255,255,.55)}
+.cc::before{left:8px;top:2px}.cc::after{right:10px;bottom:36px}
+.cc p{color:#fff;font-weight:800;font-size:19px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 1px 0 rgba(180,110,160,.55),0 0 10px rgba(180,110,160,.35);min-height:54px;display:flex;align-items:center;justify-content:center}
+.cc span{display:block;font:10px ui-monospace,Menlo,monospace;color:rgba(91,74,110,.75);margin:8px 0}
+.b{font:600 12px inherit;font-family:inherit;border:0;border-radius:99px;padding:8px 18px;background:#fff;color:var(--hot);cursor:pointer;box-shadow:0 2px 10px rgba(255,143,189,.4)}
+.b.f{background:var(--hot);color:#fff}
+.own{margin-top:8px;padding-top:12px;border-top:1px dashed #f0c9dd}
+textarea{width:100%;height:64px;border:1px solid #f0c9dd;border-radius:12px;padding:10px;font:inherit;background:#fff;resize:none;color:var(--ink)}
+#mt{margin:8px 0;font-size:12px;min-height:34px}
+.bar{height:6px;border-radius:9px;background:#f4e3ee;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fbd,#c9b3ff);transition:.4s}
+#tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:30;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;transition:.4s;pointer-events:none;max-width:90vw;text-align:center}
+#tt.on{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<div id="app">
+ <div class="top"><span class="logo">instagrammar</span><button id="info" aria-label="about">ⓘ</button></div>
+ <div class="stories" id="stories"></div>
+ <div id="feed"></div><div id="sent">scroll. it never ends. it's all the same anyway ✿</div>
+</div>
+<div id="m"><div class="sheet"><button class="b" id="x">← back to feed</button><h2 id="mh"></h2><div class="sub" id="ms"></div><div id="cards"></div><button class="b f" id="more" style="width:100%;margin-bottom:6px">generate more ✦</button>
+<div class="own"><b>or write your own</b><textarea id="ta" placeholder="something you actually thought…"></textarea><div id="mt"></div><button class="b f" id="pp">post this</button></div></div></div>
+<div id="ab"><div class="sheet"><h2>about</h2><p style="margin:10px 0;font-size:14px"><b>instagrammar</b> is a parody feed. every photo is a template, every caption is recycled, and every comment is the same three words in a different order. tap any photo to get the captions everyone already used. or write one nobody has.</p><p class="sub">after Maya Man's <i>FAKE IT TILL YOU MAKE IT</i>. nothing here is stored or sent anywhere.</p><button class="b f" id="ax">ok</button></div></div>
+<div id="tt"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),pick=a=>a[Math.random()*a.length|0],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),rnd=(a,b)=>a+Math.random()*(b-a)|0,fmt=n=>n.toLocaleString();
+const PAL=['#ffb3d1','#c9b3ff','#9fd4ff','#ffc9a3','#ffa8c8','#b8a6ff','#a3dcc8'];
+const G={
+beach:{t:'beach photo',tags:['sunkissed','vitaminsea','beachbum'],nn:['salt water','sandy toes','sunshine','waves','tan lines'],L:['Sun-kissed and salty ☀️','Vitamin sea 🌊','Life\'s a beach 🏝️','Salty hair, don\'t care','Take me back 🥹','Never leaving 🏝️','Sand in my shoes, sun on my soul','Ocean air, no cares']},
+ski:{t:'ski trip photo',tags:['snowbunny','apres','winterwonderland'],nn:['fresh powder','mountain air','snowflakes','cozy layers','the slopes'],L:['Snow much fun ❄️','Powder days are the best days','Apres all day 🥂','Cold hands, warm heart','Mountains are calling ⛰️','Chasing snowflakes','Winter wonderland ✨','Snow bunny 🐰']},
+brunch:{t:'brunch photo',tags:['brunchgoals','treatyourself','foodie'],nn:['mimosas','avocado toast','good company','sunday sun','sweet things'],L:['Brunch is my love language 🥂','Good food, good mood','But first, brunch','Treat yourself 🍳','Sunday reset ✨','Mimosas & main character energy','Eat well, travel often','Living my best brunch life']},
+gym:{t:'mirror selfie',tags:['fitspo','strongnotskinny','gymgirl'],nn:['sweat','progress','strong days','good energy','discipline'],L:['Strong is the new pretty 💪','Sweat now, shine later','Progress, not perfection','She believed she could so she did','Rise & grind','Fitness is my therapy','Stronger every day','Mindset is everything']},
+sunset:{t:'sunset photo',tags:['goldenhour','sunsetlover','grateful'],nn:['golden light','quiet skies','this view','little moments','warm glow'],L:['Golden hour hits different 🌅','Chasing sunsets','Grateful for this view','Pause. Breathe. Repeat.','Soul on fire 🔥','Another day, another sunset','Living for the little moments','Sunsets are proof endings can be beautiful']},
+city:{t:'city photo',tags:['wanderlust','citylights','explore'],nn:['city lights','big dreams','new streets','late nights','skyline views'],L:['City lights, big dreams ✨','Concrete jungle','Lost in the city, found in the moment','Big city energy','New city, who dis?','Wanderlust 🗽','Exploring the world one city at a time','Just a small-town girl in a big city']},
+coffee:{t:'coffee photo',tags:['coffeetime','cozyvibes','latteart'],nn:['espresso','cozy mornings','warm cups','slow starts','caffeine'],L:['But first, coffee ☕','Espresso yourself','Latte me tell you something','Good things brew','Fueled by caffeine & good vibes','Cozy vibes only','Sipping on happiness','Coffee first, adulting second']},
+flowers:{t:'flower photo',tags:['bloom','wildflower','gardenvibes'],nn:['petals','sunshine','spring days','soft things','wildflowers'],L:['Bloom where you are planted 🌸','Grow through what you go through','Wildflower energy','Life is better with flowers','Petals & positivity','Let your soul bloom','Garden state of mind','She\'s a wildflower 🌼']},
+plane:{t:'plane window photo',tags:['wheelsup','travelgram','adventureawaits'],nn:['clouds','new places','open skies','passport stamps','wanderlust'],L:['Wheels up ✈️','Adventure awaits','Window seat, always','Not all who wander are lost','Take me anywhere','Collecting moments, not things','Passport ready','Airport hair, don\'t care']}};
+const AD=['golden','sun-kissed','soft','blessed','dreamy','cozy','good','pure'],VB=['Chasing','Collecting','Choosing','Manifesting','Living for','Romanticizing'],AB=['joy','moments','vibes','magic','memories','peace'],TH=['likes','followers','deadlines','filters'],EM=['✨','🤍','🌸','🥹','💕','🌿','☀️'];
+function gen(k){const g=G[k],n=()=>pick(g.nn);let s=pick([()=>`${pick(VB)} ${pick(AB)}, not ${pick(TH)} ${pick(EM)}`,()=>`${pick(AD)} ${n()} & ${pick(AD)} ${pick(AB)} ${pick(EM)}`,()=>`Just a girl and her ${n()}`,()=>`${n()} state of mind ${pick(EM)}`,()=>`Grateful for ${n()} and ${pick(AB)} ${pick(EM)}`,()=>`${pick(AD)} days, ${pick(AD)} ${pick(AB)}`])();s=s[0].toUpperCase()+s.slice(1);if(Math.random()<.5)s+=` #${pick(g.tags)} #blessed`;return s}
+function caps(k,n=6){const a=shuf(G[k].L).slice(0,3),o=new Set(a);while(o.size<n)o.add(gen(k));return shuf([...o])}
+const CM=['stunning girl 😍','amazing!!','gorg 🔥','obsessed 😍','so pretty!!','queen 👑','love this ❤️','goals 🙌','beautiful!!','yesss','😍😍😍','omg stunning','gorgeous girl!'],UA=['sunkissed','blessed','golden','soft','wanderlust','main.character','salty','dreamy'],UB=['mia','ella','chloe','ava','lily','sofia','zoe','ruby'],user=()=>pick(UA)+'.'+pick(UB);
+function scene(k,id){const P=(a,b)=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g${id})"/>`;let b='';
+if(k=='beach')b=P('#ffd0e4','#fff1d6')+'<circle cx="290" cy="120" r="46" fill="#fff6c9"/><rect y="200" width="400" height="90" fill="#bfe6ff"/><path d="M0 232Q50 212 100 232T200 232T300 232T400 232V290H0Z" fill="#a8dcff"/><path d="M0 268Q50 250 100 268T200 268T300 268T400 268V290H0Z" fill="#dff3ff"/><rect y="290" width="400" height="110" fill="#ffeccf"/>';
+if(k=='ski')b=P('#d6ebff','#fff')+'<polygon points="0,310 130,110 260,310" fill="#fff"/><polygon points="130,110 180,200 140,192 105,215" fill="#dcdcff"/><polygon points="170,310 310,80 430,310" fill="#f3efff"/><polygon points="310,80 350,160 315,150 290,175" fill="#d8d0ff"/><rect y="305" width="400" height="95" fill="#fff"/>'+[50,90,330,365].map((x,i)=>`<polygon points="${x},${300+i%2*20} ${x-18},${350+i%2*20} ${x+18},${350+i%2*20}" fill="#b9e6d0"/>`).join('');
+if(k=='brunch')b='<rect width="400" height="400" fill="#ffe0ec"/><circle cx="190" cy="215" r="135" fill="#fff"/><circle cx="190" cy="215" r="100" fill="#fff6f0" stroke="#f6e1ea" stroke-width="3"/><circle cx="170" cy="200" r="36" fill="#fff" stroke="#f1e5e0"/><circle cx="170" cy="200" r="16" fill="#ffd66b"/><ellipse cx="235" cy="240" rx="30" ry="20" fill="#cfeec6"/><circle cx="130" cy="260" r="14" fill="#ff9db8"/><circle cx="155" cy="275" r="12" fill="#ff9db8"/><rect x="330" y="50" width="28" height="120" rx="13" fill="#ffe3b8"/><rect x="340" y="170" width="8" height="50" fill="#fff"/>';
+if(k=='gym')b='<rect width="400" height="400" fill="#e4dcff"/><rect x="105" y="25" width="190" height="345" rx="18" fill="#f8f4ff" stroke="#fff" stroke-width="6"/><circle cx="200" cy="110" r="26" fill="#ffd0dd"/><rect x="163" y="142" width="74" height="130" rx="32" fill="#ffc2d6"/><rect x="228" y="135" width="20" height="34" rx="4" fill="#8a7bb3"/><rect y="335" width="400" height="65" fill="#cfc4f5"/><rect x="40" y="350" width="90" height="10" fill="#b0a2e0"/><rect x="34" y="338" width="14" height="34" rx="4" fill="#9385c9"/><rect x="122" y="338" width="14" height="34" rx="4" fill="#9385c9"/>';
+if(k=='sunset')b=P('#ffd6b0','#e6c4ff')+'<circle cx="200" cy="255" r="78" fill="#fff1b8"/><rect y="255" width="400" height="145" fill="#d9b0ff" opacity=".85"/>'+[275,295,320,350].map((y,i)=>`<rect x="${120+i*8}" y="${y}" width="${160-i*16}" height="4" rx="2" fill="#fff" opacity=".6"/>`).join('');
+if(k=='city')b=P('#e3d6ff','#ffd9ea')+[[10,150,70],[85,100,60],[150,190,70],[225,120,65],[295,170,95]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${400-y}" fill="#b9a8e6"/>`+Array.from({length:12},(_,i)=>`<rect x="${x+8+(i%3)*(w/3.2)}" y="${y+12+(i/3|0)*26}" width="9" height="12" fill="#fff3b0"/>`).join('')).join('');
+if(k=='coffee')b='<rect width="400" height="400" fill="#fff1e4"/><ellipse cx="200" cy="278" rx="140" ry="32" fill="#fff"/><rect x="105" y="150" width="190" height="125" rx="55" fill="#fff"/><ellipse cx="200" cy="155" rx="95" ry="22" fill="#d9b49b"/><path d="M200 168c-26-16-26-30-8-30 8 0 8 6 8 6s0-6 8-6c18 0 18 14-8 30z" fill="#fff6ef"/><circle cx="305" cy="205" r="34" fill="none" stroke="#fff" stroke-width="14"/><path d="M170 110q-12-22 0-40M205 110q-12-22 0-40M240 110q-12-22 0-40" stroke="#f0ddd0" stroke-width="5" fill="none" stroke-linecap="round"/>';
+if(k=='flowers'){b='<rect width="400" height="400" fill="#ffe9f2"/><rect y="330" width="400" height="70" fill="#d5f0dc"/>';[[90,110,1],[220,80,2],[320,150,0],[150,230,3],[290,270,1],[60,300,2],[210,340,0]].forEach(([x,y,c],i)=>{b+=`<line x1="${x}" y1="${y}" x2="${x}" y2="400" stroke="#a7dcb8" stroke-width="5"/>`;for(let a=0;a<6;a++)b+=`<circle cx="${x+Math.cos(a*1.047)*24}" cy="${y+Math.sin(a*1.047)*24}" r="17" fill="${['#ffb3d1','#c9b3ff','#fff','#ffc9a3'][(c+i)%4]}"/>`;b+=`<circle cx="${x}" cy="${y}" r="12" fill="#ffe27a"/>`})}
+if(k=='plane')b=P('#c9e5ff','#f6faff')+'<ellipse cx="90" cy="110" rx="70" ry="24" fill="#fff"/><ellipse cx="130" cy="98" rx="50" ry="26" fill="#fff"/><ellipse cx="320" cy="180" rx="80" ry="22" fill="#fff"/><polygon points="0,290 400,215 400,255 0,400" fill="#f0eefa"/><polygon points="400,215 400,255 350,262 360,224" fill="#dcd7f3"/><rect x="20" y="20" width="360" height="360" rx="130" fill="none" stroke="#fff" stroke-width="34"/>';
+return `<svg viewBox="0 0 400 400" style="filter:hue-rotate(${rnd(-12,12)}deg)">${b}</svg>`}
+let cur=null,pid=0;const keys=Object.keys(G);let bag=[];const nextK=()=>{if(!bag.length)bag=shuf(keys);return bag.pop()};
+function comments(){const c=shuf(CM).slice(0,rnd(2,4));return c.map(t=>`<div class="cmt"><b>${user()}</b> ${t}</div>`).join('')}
+function addPost(){const k=nextK(),g=G[k],id=++pid,u=user(),el=document.createElement('article');el.className='post';el.dataset.k=k;
+ el.innerHTML=`<header><i class="av" style="background:linear-gradient(135deg,${pick(PAL)},${pick(PAL)})"></i><b>${u}</b><span>•••</span></header><div class="img">${scene(k,id)}<em>generic ${g.t}</em><u>✦ get captions</u></div><div class="acts">♡ ◯ ➤</div><div class="likes">Liked by <b>${user()}</b> and <b>${fmt(rnd(400,9800))} others</b></div><p class="cap"><b>${u}</b> ${pick(g.L)}</p><div class="vc">View all ${rnd(12,340)} comments</div><div class="cl">${comments()}</div><small>${rnd(1,23)} HOURS AGO</small>`;
+ $('#feed').appendChild(el)}
+function toast(t){const e=$('#tt');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3200)}
+function fill(){$('#cards').innerHTML=caps(cur.dataset.k).map(c=>`<div class="cc" style="background:linear-gradient(135deg,${pick(PAL)},${pick(PAL)})"><p>${c}</p><span>used ${fmt(rnd(8000,940000))} times today</span><button class="b">use ✦</button></div>`).join('')}
+function open(el){cur=el;const g=G[el.dataset.k];$('#mh').textContent=g.t+' captions ✿';$('#ms').textContent='we found some. you have seen all of them.';$('#ta').value='';meter();fill();$('#m').classList.add('on');$('.sheet',$('#m')).scrollTop=0}
+function usecap(t){cur.querySelector('.cap').innerHTML=`<b>${cur.querySelector('header b').textContent}</b> `+t.replace(/</g,'&lt;');cur.querySelector('.cl').innerHTML=comments();cur.querySelector('small').textContent='JUST NOW';$('#m').classList.remove('on');toast(`posted. ${rnd(3,9)} people already said "${pick(['stunning','gorg','amazing'])}".`)}
+const CL=['blessed','vibes','sunkissed','sun-kissed','grateful','living','best life','wanderlust','adventure','goals','never leaving','golden hour','soul','magic','moments','dreamy','cozy','manifest','energy','take me back','obsessed','stunning','gorg','main character','good things','chasing'];
+function meter(){const t=$('#ta').value.toLowerCase().trim(),m=$('#mt');if(!t){m.innerHTML='<span style="color:#b9a9c9">authenticity: waiting for you to say something</span>';return}
+ const h=CL.filter(w=>t.includes(w)).length,c=h>=2?rnd(91,99):h==1?rnd(55,72):0;
+ m.innerHTML=`cliché level: <b>${c}%</b><div class="bar"><i style="width:${c}%"></i></div>`+(c>80?`<div>${fmt(rnd(120000,900000))} people said this today.</div>`:c?`<div>close. ${fmt(rnd(5000,60000))} people said something like this.</div>`:t.length>12?'<div>0 matches. nobody has posted this. expected likes: 4.</div>':'<div>keep going.</div>')}
+document.addEventListener('click',e=>{const i=e.target.closest('.img');if(i)return open(i.parentElement);const b=e.target.closest('.cc .b');if(b)usecap($('p',b.parentElement).textContent)});
+$('#x').onclick=()=>$('#m').classList.remove('on');$('#more').onclick=fill;$('#ta').oninput=meter;$('#pp').onclick=()=>{const t=$('#ta').value.trim();t?usecap(t):toast('say something first. anything.')};
+$('#info').onclick=()=>$('#ab').classList.add('on');$('#ax').onclick=()=>$('#ab').classList.remove('on');
+$('#stories').innerHTML=['sunkissed','blessed','golden.hr','soft.girl','wanderlust','vibes','gorg'].map(n=>`<div class="st"><i><b style="display:block;background:linear-gradient(135deg,${pick(PAL)},${pick(PAL)})"></b></i>${n}</div>`).join('');
+for(let i=0;i<6;i++)addPost();
+new IntersectionObserver(es=>{if(es[0].isIntersecting)for(let i=0;i<3;i++)addPost()},{rootMargin:'600px'}).observe($('#sent'));
+</script></body></html>
