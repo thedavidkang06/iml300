@@ -26,6 +26,7 @@ a { color: inherit; }
 .home  { background-image: url("assets/blank.jpg"); }
 .about { background-image: url("assets/iml%20about.png"); }
 .projects { background-image: url("assets/projects.png"); }
+.ai { background-image: url("assets/imlsite.png"); }
 
 
 .hotspot { position: absolute; display: block; }
@@ -37,6 +38,7 @@ a { color: inherit; }
 .tag    { left: 47.7%; top: 74%;   width: 16%;   height: 18%;   transform: rotate(-22deg); }
 .tiger  { left: -9%;    top: 55.8%; width: 48%; height: 49.5%; }
 .shoes  { left: 61.3%; top: -12%;    width: 51%; height: 50%; }
+.spark  { left: 61.4%; top: 58%;    width: 51%; height: 37%; transform: rotate(172deg);display:  }
  
 .back {
   position: fixed;
